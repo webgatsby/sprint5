@@ -1,0 +1,40 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+metadata:
+  name: audit-policy
+# This policy focuses on Pod creations in the 'audit-zone' namespace
+rules:
+  # Do not log secret contents
+  - level: None
+    resources:
+      - group: ""
+        resources: ["secrets"]
+
+  # Capture request+response for Pod CREATEs in 'audit-zone'
+  - level: RequestResponse
+    namespaces: ["audit-zone"]
+    verbs: ["create"]
+    resources:
+      - group: ""
+        resources: ["pods"]
+
+  # Capture metadata for other Pod changes in 'audit-zone'
+  - level: Metadata
+    namespaces: ["audit-zone"]
+    verbs: ["update", "patch", "delete"]
+    resources:
+      - group: ""
+        resources: ["pods"]
+
+  # Log Gatekeeper resources at metadata level cluster-wide
+  - level: Metadata
+    resources:
+      - group: "constraints.gatekeeper.sh"
+        resources: ["*"]
+  - level: Metadata
+    resources:
+      - group: "templates.gatekeeper.sh"
+        resources: ["*"]
+
+  # Default to Metadata for everything else
+  - level: Metadata

@@ -1,0 +1,44 @@
+[
+  {
+    "verb": "get",
+    "user": {"username": "system:serviceaccount:secure-ops:monitoring"},
+    "objectRef": {"resource": "secrets", "namespace": "kube-system", "name": "default-token-xxxxx"},
+    "level": "RequestResponse",
+    "timestamp": "2025-09-02T14:55:00Z",
+    "description": "Доступ к секретам в kube-system"
+  },
+  {
+    "verb": "create",
+    "user": {"username": "system:admin"},
+    "objectRef": {"resource": "pods", "name": "privileged-pod"},
+    "requestObject": {"spec": {"containers": [{"securityContext": {"privileged": true}}]}},
+    "level": "RequestResponse",
+    "timestamp": "2025-09-02T14:56:00Z",
+    "description": "Создание привилегированного пода"
+  },
+  {
+    "verb": "create",
+    "user": {"username": "system:admin"},
+    "objectRef": {"resource": "pods", "subresource": "exec", "namespace": "kube-system"},
+    "level": "RequestResponse",
+    "timestamp": "2025-09-02T14:57:00Z",
+    "description": "Exec в под coredns"
+  },
+  {
+    "verb": "create",
+    "user": {"username": "system:admin"},
+    "objectRef": {"resource": "rolebindings", "name": "escalate-binding"},
+    "requestObject": {"roleRef": {"kind": "ClusterRole", "name": "cluster-admin"}},
+    "level": "RequestResponse",
+    "timestamp": "2025-09-02T14:58:00Z",
+    "description": "Создание RoleBinding с cluster-admin"
+  },
+  {
+    "verb": "delete",
+    "user": {"username": "admin"},
+    "objectRef": {"resource": "audit-policy.yaml"},
+    "level": "RequestResponse",
+    "timestamp": "2025-09-02T14:59:00Z",
+    "description": "Удаление audit-policy.yaml"
+  }
+]
